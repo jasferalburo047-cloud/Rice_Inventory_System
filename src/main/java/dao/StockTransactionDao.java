@@ -89,19 +89,15 @@ public class StockTransactionDao {
 
     private void logTransaction(int userId, TransactionType type, double quantity, double total, String productName) {
         String qty = String.format("%.2f", quantity);
-        switch (type) {
-            case SALE:
-                activityLogDao.logAction(userId, ActionType.SALE_PROCESSED,
-                        "Processed sale of " + qty + " kg " + productName + " - Total: P" + String.format("%.2f", total));
-                break;
-            case STOCK_IN:
-                activityLogDao.logAction(userId, ActionType.STOCK_IN,
-                        "Recorded stock-in of " + qty + " kg " + productName + ".");
-                break;
-            default:
-                activityLogDao.logAction(userId, ActionType.STOCK_OUT,
-                        "Recorded stock-out of " + qty + " kg " + productName + ".");
-                break;
+        if (type == TransactionType.SALE) {
+            activityLogDao.logAction(userId, ActionType.SALE_PROCESSED,
+                    "Processed sale of " + qty + " kg " + productName + " - Total: P" + String.format("%.2f", total));
+        } else if (type == TransactionType.STOCK_IN) {
+            activityLogDao.logAction(userId, ActionType.STOCK_IN,
+                    "Recorded stock-in of " + qty + " kg " + productName + ".");
+        } else {
+            activityLogDao.logAction(userId, ActionType.STOCK_OUT,
+                    "Recorded stock-out of " + qty + " kg " + productName + ".");
         }
     }
 

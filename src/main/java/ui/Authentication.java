@@ -9,6 +9,7 @@ import dao.UserDao;
 import model.ActionType;
 import model.Role;
 import model.User;
+import model.UserStatus;
 import util.ConsoleInput;
 
 import java.util.Scanner;
@@ -84,20 +85,20 @@ public class Authentication {
                 continue;
             }
 
-            switch (user.status()) {
-                case PENDING:
-                    System.out.println("Your account is still PENDING approval by the admin.");
-                    return;
-                case INACTIVE:
-                    System.out.println("Your account is deactivated. Contact the admin.");
-                    return;
-                default:
-                    logDao.logAction(user.id(), ActionType.USER_LOGIN,
-                            "User " + user.username() + " (ID: " + user.id() + ") logged in.");
-                    routeToMenu(user);
-                    logout(user);
-                    return;
+            if (user.status() == UserStatus.PENDING) {
+                System.out.println("Your account is still PENDING approval by the admin.");
+                return;
             }
+            if (user.status() == UserStatus.INACTIVE) {
+                System.out.println("Your account is deactivated. Contact the admin.");
+                return;
+            }
+
+            logDao.logAction(user.id(), ActionType.USER_LOGIN,
+                    "User " + user.username() + " (ID: " + user.id() + ") logged in.");
+            routeToMenu(user);
+            logout(user);
+            return;
         }
     }
 
@@ -111,16 +112,12 @@ public class Authentication {
     /** Routes the logged-in user to the menu of their role. */
     private void routeToMenu(User user) {
         RoleMenu menu;
-        switch (user.role()) {
-            case MANAGER:
-                menu = new AdminMenu(scanner, user, userDao, productDao, supplierDao, transactionDao, logDao);
-                break;
-            case STAFF:
-                menu = new StaffMenu(scanner, user, userDao, productDao, supplierDao, transactionDao, logDao);
-                break;
-            default:
-                menu = new CashierMenu(scanner, user, userDao, productDao, supplierDao, transactionDao, logDao);
-                break;
+        if (user.role() == Role.MANAGER) {
+            menu = new AdminMenu(scanner, user, userDao, productDao, supplierDao, transactionDao, logDao);
+        } else if (user.role() == Role.STAFF) {
+            menu = new StaffMenu(scanner, user, userDao, productDao, supplierDao, transactionDao, logDao);
+        } else {
+            menu = new CashierMenu(scanner, user, userDao, productDao, supplierDao, transactionDao, logDao);
         }
         menu.start();
     }

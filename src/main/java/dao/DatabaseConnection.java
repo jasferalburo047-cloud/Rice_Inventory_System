@@ -6,7 +6,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 
 /** Opens SQLite connections and ALWAYS enables foreign key constraints. */
-public final class DatabaseConnection {
+public class DatabaseConnection {
 
     private static final String URL = "jdbc:sqlite:rice_inventory.db";
 

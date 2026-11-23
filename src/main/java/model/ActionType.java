@@ -1,7 +1,7 @@
 package model;
 
 /** The action types that are stored in the activity_logs table. */
-public final class ActionType {
+public class ActionType {
 
     public static final String USER_LOGIN = "USER_LOGIN";
     public static final String USER_LOGOUT = "USER_LOGOUT";

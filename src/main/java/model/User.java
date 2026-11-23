@@ -7,7 +7,7 @@ import java.util.Objects;
  * Accessor names (id(), username(), ...) match a Java record, so this can be
  * swapped for "public record User(...)" on JDK 16+ without touching other files.
  */
-public final class User {
+public class User {
 
     private final int id;
     private final String username;
