@@ -55,7 +55,7 @@ public class DatabaseInitializer {
                     + "user_id INTEGER NOT NULL, "
                     + "action_type TEXT NOT NULL, "
                     + "description TEXT NOT NULL, "
-                    + "timestamp TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, "
+                    + "timestamp DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, "
                     + "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE)";
 
     private static final String LOG_TABLE_COLUMNS = "PRAGMA table_info(activity_logs)";

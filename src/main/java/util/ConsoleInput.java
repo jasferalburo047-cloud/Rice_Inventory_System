@@ -5,6 +5,9 @@ import java.util.Scanner;
 /** Input helpers built on top of the ONE shared Scanner. */
 public class ConsoleInput {
 
+    /** Largest amount (price, quantity, payment) the system accepts. */
+    public static final double MAX_AMOUNT = 1_000_000_000;
+
     private final Scanner scanner;
 
     public ConsoleInput(Scanner scanner) {
@@ -35,12 +38,21 @@ public class ConsoleInput {
         }
     }
 
+    /** True for a real, finite number that is above 0 (or 0 if allowed) and not larger than MAX_AMOUNT. */
+    public static boolean isValidAmount(double value, boolean allowZero) {
+        if (Double.isNaN(value) || Double.isInfinite(value) || value > MAX_AMOUNT) {
+            return false;
+        }
+        return value > 0 || (allowZero && value == 0);
+    }
+
     public double askPositive(String prompt, boolean allowZero) {
         while (true) {
             try {
                 double d = Double.parseDouble(ask(prompt));
-                if (d > 0 || (allowZero && d == 0)) return d;
-                System.out.println("  Value must be " + (allowZero ? "0 or more." : "greater than 0."));
+                if (isValidAmount(d, allowZero)) return d;
+                System.out.println("  Value must be " + (allowZero ? "0 or more" : "greater than 0")
+                        + " and not larger than 1,000,000,000.");
             } catch (NumberFormatException e) {
                 System.out.println("  Please enter a valid number.");
             }

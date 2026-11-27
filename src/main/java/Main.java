@@ -1,6 +1,7 @@
 import dao.*;
 import ui.Authentication;
 
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 /**
@@ -28,8 +29,12 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
 
         // 3. Delegate everything else to Authentication
-        new Authentication(scanner, userDao, productDao, supplierDao, transactionDao, logDao).start();
-
-        scanner.close();
+        try {
+            new Authentication(scanner, userDao, productDao, supplierDao, transactionDao, logDao).start();
+        } catch (NoSuchElementException e) {
+            System.out.println("\nInput closed. Goodbye!");
+        } finally {
+            scanner.close();
+        }
     }
 }
